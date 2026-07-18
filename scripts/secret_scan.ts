@@ -3,8 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { scanForSecrets } from '../src/domain/secretScan';
 
 const result = spawnSync('git', ['ls-files'], {
-  encoding: 'utf8',
-  shell: process.platform === 'win32'
+  encoding: 'utf8'
 });
 
 if (result.status !== 0) {

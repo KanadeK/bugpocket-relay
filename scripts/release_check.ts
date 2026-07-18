@@ -9,10 +9,7 @@ function fail(message: string): never {
 }
 
 function run(command: string, args: string[]): string {
-  const result = spawnSync(command, args, {
-    encoding: 'utf8',
-    shell: process.platform === 'win32'
-  });
+  const result = spawnSync(command, args, { encoding: 'utf8' });
   if (result.status !== 0) {
     fail(result.stderr || result.stdout || `${command} ${args.join(' ')} failed`);
   }
@@ -47,8 +44,7 @@ async function main() {
     'git',
     gitArgs(['grep', '-nE', forbidden.join('|'), '--', ':!package-lock.json']),
     {
-      encoding: 'utf8',
-      shell: process.platform === 'win32'
+      encoding: 'utf8'
     }
   );
   const grep = grepResult.status === 1 ? '' : grepResult.stdout.trim();

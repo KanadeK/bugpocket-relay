@@ -9,11 +9,12 @@ const commands: [string, string[]][] = [
   ['npm', ['run', 'build']]
 ];
 
+function executable(command: string): string {
+  return process.platform === 'win32' ? `${command}.cmd` : command;
+}
+
 for (const [command, args] of commands) {
-  const result = spawnSync(command, args, {
-    stdio: 'inherit',
-    shell: process.platform === 'win32'
-  });
+  const result = spawnSync(executable(command), args, { stdio: 'inherit' });
   if (result.status !== 0) {
     process.exit(result.status ?? 1);
   }
