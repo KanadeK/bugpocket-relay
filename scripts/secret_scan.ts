@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { scanForSecrets } from '../src/domain/secretScan';
 
-const result = spawnSync('git', ['ls-files'], {
+const safeDirectory = process.cwd().replace(/\\/g, '/');
+const result = spawnSync('git', ['-c', `safe.directory=${safeDirectory}`, 'ls-files'], {
   encoding: 'utf8'
 });
 
