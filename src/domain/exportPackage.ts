@@ -4,6 +4,8 @@ import { renderIssueMarkdown } from './markdown';
 import { assertNoSecrets } from './secretScan';
 import { BugSession, ExportedPackage, bugSessionSchema } from './types';
 
+const zipDate = new Date('2026-01-01T00:00:00.000Z');
+
 export async function exportIssuePackage(sessionInput: BugSession): Promise<ExportedPackage> {
   const session = bugSessionSchema.parse(sessionInput);
   const report = session.report ?? organizeReport(session);
@@ -34,11 +36,13 @@ export async function exportIssuePackage(sessionInput: BugSession): Promise<Expo
   assertNoSecrets(`${issueMarkdown}\n${manifestJson}`);
 
   const zip = new JSZip();
-  zip.file('issue.md', issueMarkdown);
-  zip.file('manifest.json', manifestJson);
-  const attachmentsFolder = zip.folder('attachments');
+  zip.file('issue.md', issueMarkdown, { date: zipDate });
+  zip.file('manifest.json', manifestJson, { date: zipDate });
   for (const attachment of session.attachments) {
-    attachmentsFolder?.file(attachment.filename, attachment.bytes);
+    zip.file(`attachments/${attachment.filename}`, attachment.bytes, {
+      date: zipDate,
+      createFolders: false
+    });
   }
   const zipBytes = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
   const checksumSha256 = await sha256Hex(zipBytes);

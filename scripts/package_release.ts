@@ -7,6 +7,7 @@ import { sampleSessions } from '../src/domain/samples';
 
 const version = '0.1.0';
 const slug = 'bugpocket-relay';
+const zipDate = new Date('2026-01-01T00:00:00.000Z');
 
 async function addDirectory(zip: JSZip, directory: string, prefix: string) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -16,7 +17,7 @@ async function addDirectory(zip: JSZip, directory: string, prefix: string) {
     if (entry.isDirectory()) {
       await addDirectory(zip, fullPath, zipPath);
     } else {
-      zip.file(zipPath, await readFile(fullPath));
+      zip.file(zipPath, await readFile(fullPath), { date: zipDate, createFolders: false });
     }
   }
 }
@@ -29,9 +30,18 @@ async function main() {
   const demoZip = new JSZip();
   for (const session of sampleSessions()) {
     const pkg = await exportIssuePackage(session);
-    demoZip.file(`${session.id}/issue.md`, pkg.issueMarkdown);
-    demoZip.file(`${session.id}/manifest.json`, pkg.manifestJson);
-    demoZip.file(`${session.id}/package.zip`, pkg.zipBytes);
+    demoZip.file(`${session.id}/issue.md`, pkg.issueMarkdown, {
+      date: zipDate,
+      createFolders: false
+    });
+    demoZip.file(`${session.id}/manifest.json`, pkg.manifestJson, {
+      date: zipDate,
+      createFolders: false
+    });
+    demoZip.file(`${session.id}/package.zip`, pkg.zipBytes, {
+      date: zipDate,
+      createFolders: false
+    });
   }
   const demoBytes = await demoZip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
   const demoName = `${slug}-v${version}-demo.zip`;
