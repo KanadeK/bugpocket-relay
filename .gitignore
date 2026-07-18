@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+.expo-shared/
+dist/
+dist-release/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+tmp/
+*.db

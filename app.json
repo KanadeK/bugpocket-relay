@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "BugPocket Relay",
+    "slug": "bugpocket-relay",
+    "scheme": "bugpocketrelay",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "platforms": ["ios", "android", "web"],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router", "expo-sqlite"]
+  }
+}
