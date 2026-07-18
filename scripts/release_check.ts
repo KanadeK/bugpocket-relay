@@ -20,6 +20,8 @@ function run(command: string, args: string[]): string {
 }
 
 async function main() {
+  const safeDirectory = process.cwd().replace(/\\/g, '/');
+  const gitArgs = (args: string[]) => ['-c', `safe.directory=${safeDirectory}`, ...args];
   const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
   if (packageJson.version !== '0.1.0') {
     fail('package.json version must be 0.1.0');
@@ -43,7 +45,7 @@ async function main() {
   ];
   const grepResult = spawnSync(
     'git',
-    ['grep', '-nE', forbidden.join('|'), '--', ':!package-lock.json'],
+    gitArgs(['grep', '-nE', forbidden.join('|'), '--', ':!package-lock.json']),
     {
       encoding: 'utf8',
       shell: process.platform === 'win32'
@@ -56,11 +58,11 @@ async function main() {
   if (grep.length > 0) {
     fail(`Forbidden placeholder marker found:\n${grep}`);
   }
-  const author = run('git', ['log', '--format=%an <%ae>', '-1']);
+  const author = run('git', gitArgs(['log', '--format=%an <%ae>', '-1']));
   if (!author.includes('KanadeK <121669563+KanadeK@users.noreply.github.com>')) {
     fail(`Unexpected latest commit author: ${author}`);
   }
-  const status = run('git', ['status', '--short']);
+  const status = run('git', gitArgs(['status', '--short']));
   if (status.length > 0) {
     fail(`Working tree must be clean for release-check:\n${status}`);
   }
