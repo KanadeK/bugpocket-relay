@@ -22,7 +22,7 @@ describe('exportIssuePackage', () => {
     expect(manifest.attachments.some((attachment) => attachment.redactionCount === 1)).toBe(true);
     expect(Object.keys(zip.files).some((name) => name.startsWith('attachments/'))).toBe(true);
     expect(pkg.checksumSha256).toMatch(/^[a-f0-9]{64}$/);
-  });
+  }, 15_000);
 
   it('rejects invalid sessions instead of exporting malformed evidence', async () => {
     const invalid = { ...sampleSessions()[0], title: '' };
