@@ -7,15 +7,15 @@ GitHub identity checked before scan:
 - `gh auth status`: logged in to `KanadeK`
 - `gh api user --jq '{login: .login, id: .id}'`: `{"id":121669563,"login":"KanadeK"}`
 
-## GitHub Search Attempt
+## GitHub Search
 
-Required `gh search repos` commands were attempted for:
+The required `gh search repos` commands completed successfully on 2026-07-18:
 
-- Exact project name: `BugPocket Relay`
-- Exact slug: `bugpocket-relay`
-- Keywords: `mobile bug report QA screenshot device metadata github issue`
+- Exact project name: `"BugPocket Relay"` - no matches.
+- Exact slug: `bugpocket-relay` - no matches.
+- Adjacent keywords: `mobile QA evidence` - no matches.
 
-GitHub returned API rate-limit HTTP 403 responses for repository search on 2026-07-18 UTC. Because the target `KanadeK/bugpocket-relay` repository did not exist when checked with `gh repo view`, the project kept the `bugpocket-relay` slug. The search should be retried before publishing if the API limit has reset.
+The target `KanadeK/bugpocket-relay` repository did not exist when checked with `gh repo view`, so the project keeps the `bugpocket-relay` slug.
 
 ## Web Search Fallback
 
