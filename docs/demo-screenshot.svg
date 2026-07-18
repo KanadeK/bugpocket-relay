@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">BugPocket Relay interface screenshot</title>
+  <desc id="desc">A work-focused QA evidence workspace showing sessions, notes, issue preview, and attachments.</desc>
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <rect x="40" y="36" width="1200" height="648" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="72" y="96" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#0f172a">BugPocket Relay</text>
+  <rect x="1034" y="58" width="150" height="48" rx="8" fill="#0f766e"/>
+  <text x="1064" y="88" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Export ZIP</text>
+  <rect x="72" y="138" width="250" height="488" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="96" y="178" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Sessions</text>
+  <rect x="96" y="202" width="202" height="76" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="112" y="232" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Login failure</text>
+  <text x="112" y="256" font-family="Arial, sans-serif" font-size="13" fill="#475569">2 attachments, 6 notes</text>
+  <rect x="96" y="296" width="202" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="112" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Layout overflow</text>
+  <text x="112" y="350" font-family="Arial, sans-serif" font-size="13" fill="#475569">2 attachments, 6 notes</text>
+  <rect x="360" y="138" width="530" height="488" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="392" y="186" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Issue Preview</text>
+  <text x="392" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f766e">Steps</text>
+  <text x="392" y="266" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">1. Open the app from a cold start.</text>
+  <text x="392" y="296" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">2. Enter the seeded QA account email.</text>
+  <text x="392" y="326" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">3. Cancel biometric prompt and retry.</text>
+  <text x="392" y="382" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f766e">Actual</text>
+  <text x="392" y="416" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">Spinner stays visible and login is disabled.</text>
+  <rect x="928" y="138" width="256" height="488" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="952" y="178" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Attachments</text>
+  <rect x="952" y="204" width="208" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="970" y="220" width="40" height="40" rx="6" fill="#0f766e"/>
+  <text x="1026" y="235" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">screen-1.png</text>
+  <text x="1026" y="258" font-family="Arial, sans-serif" font-size="12" fill="#475569">original</text>
+  <rect x="952" y="292" width="208" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="970" y="308" width="40" height="40" rx="6" fill="#0f766e"/>
+  <text x="1026" y="323" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">screen-2.png</text>
+  <text x="1026" y="346" font-family="Arial, sans-serif" font-size="12" fill="#475569">redacted pixels applied</text>
+</svg>
